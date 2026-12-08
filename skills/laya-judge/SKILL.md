@@ -20,7 +20,7 @@ Laya is a 421M decision model (Apache-2.0) served by Ollama at `http://localhost
    - `choice`: criteria is an object, option name to description (2 to 26 options, keep it under about 20). Add a `none` option if nothing may fit.
    - Yes or no: use a two-option `choice` with neutral keys `a` and `b`, each described in full words. Do not use `noul` by default: on 2026-12-07 it answered 0.15 to "Does the message contain an open question from the customer?" for a message that did; the same question as a two-option choice answered 0.85 yes.
    - `score`: criteria is an array of level descriptions, lowest first.
-2. Run `curl.exe -s http://localhost:11434/v1/systemone -H "Content-Type: application/json" -d "@req.json"`.
+2. Run `curl -s http://localhost:11434/v1/systemone -H "Content-Type: application/json" -d "@req.json"`. On Windows, type `curl.exe` instead of `curl`.
 3. Read `answers.<name>`: `choice` plus `probabilities` and `confidence`, or `noul` (probability of true), or `score`.
 
 ## The gate (do not skip)

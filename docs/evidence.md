@@ -16,7 +16,13 @@ Every number in the README comes from a test listed here. Where a number comes f
 | Docling, diagram image | 1 diagram with almost no text | 31.8 s; nearly empty output, as expected |
 | Docling memory | PDF layout step | More than 1.8 GB resident |
 
-Tests ran in December 2026 on a Linux server. The Windows end-to-end run is still to come.
+Tests ran in December 2026 on a Linux server. Laya's answers come from Ollama's server, which is the same program on every system.
+
+| Test | Input | Result |
+|---|---|---|
+| macOS install without admin | Ollama's `ollama-darwin.tgz`, unpacked in a user folder | Ran and served version 0.40.21; signed with Ollama's Developer ID; still ran with the browser-download mark set |
+
+The Windows and macOS end-to-end runs are still to come.
 
 ## Makers' figures (not ours)
 

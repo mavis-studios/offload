@@ -2,7 +2,7 @@
   "schema": "kit-manifest/1",
   "kit": "KIT-001",
   "name": "offload",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "released": "2026-12-07",
   "status": "alpha",
   "summary": "Skills that move lookup, sorting and file conversion off the paid AI model and onto free local tools, with no administrator rights.",
@@ -19,10 +19,22 @@
     "ingest-dump": "Folder of mixed files to Markdown and JSON with Docling"
   },
   "models": {
-    "laya": {"source": "https://ollama.com/library/laya", "license": "Apache-2.0", "size_mb": 844}
+    "laya": {
+      "source": "https://ollama.com/library/laya",
+      "license": "Apache-2.0",
+      "size_mb": 844
+    }
   },
   "planned": {
-    "0.2.0": ["embeddinggemma-2 for images and audio", "sample knowledge base", "Windows end-to-end run"]
+    "0.2.0": [
+      "embeddinggemma-2 for images and audio",
+      "sample knowledge base",
+      "Windows and macOS end-to-end runs"
+    ]
   },
-  "evidence": "docs/evidence.md"
+  "evidence": "docs/evidence.md",
+  "platforms": [
+    "windows",
+    "macos"
+  ]
 }

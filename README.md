@@ -12,7 +12,7 @@ The assistant still does the thinking. It just stops spending your money reading
 
 Everything installs into your own user folder. **No administrator rights are needed**, so it works on a locked-down work laptop.
 
-> **Status: alpha (v0.1.0).** Each part has been tested on its own (see [docs/evidence.md](docs/evidence.md)). A full end-to-end run on Windows has not been done yet. Reports are welcome.
+> **Status: alpha (v0.1.1).** Each part has been tested on its own (see [docs/evidence.md](docs/evidence.md)). Full end-to-end runs on Windows and macOS have not been done yet. Reports are welcome.
 
 ---
 
@@ -58,7 +58,7 @@ Claude Code decides which tool fits, reads the short result, and handles anythin
 
 ## Quickstart
 
-**You need:** Claude Code, and [Ollama](https://ollama.com/download) 0.40.4 or newer (installs without admin rights).
+**You need:** Claude Code on Windows or macOS, and [Ollama](https://ollama.com/download) 0.40.4 or newer. Both install without admin rights; see [docs/install.md](docs/install.md).
 
 1. **Download** this repository: **Code → Download ZIP**, or the latest [release](../../releases).
 2. **Copy** each folder inside `skills/` into your personal skills folder:
@@ -91,7 +91,7 @@ Ask Claude Code in plain words. For example:
 
 - **0.2.0:** image and audio understanding with [EmbeddingGemma 2](https://ollama.com/library/embeddinggemma-2), for "find similar" and sorting photos and recordings
 - A sample knowledge base, so `graph-ask` works out of the box
-- A recorded end-to-end run on Windows
+- Recorded end-to-end runs on Windows and macOS
 
 ## Contributing
 
