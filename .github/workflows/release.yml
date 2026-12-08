@@ -1,0 +1,66 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "KIT-001-v*"
+  pull_request:
+    paths:
+      - "cli/**"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+          - target: aarch64-apple-darwin
+            os: macos-latest
+          - target: x86_64-apple-darwin
+            os: macos-latest
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        run: rustup toolchain install stable --profile minimal --target ${{ matrix.target }}
+
+      - name: Build
+        working-directory: cli
+        run: cargo build --release --target ${{ matrix.target }}
+
+      - name: Zip (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          Compress-Archive -Path "cli/target/${{ matrix.target }}/release/offload.exe" -DestinationPath "offload-${{ matrix.target }}.zip"
+
+      - name: Zip (macOS and Linux)
+        if: runner.os != 'Windows'
+        run: |
+          zip -j "offload-${{ matrix.target }}.zip" "cli/target/${{ matrix.target }}/release/offload"
+
+      - name: Keep the build (pull requests and manual runs)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: offload-${{ matrix.target }}
+          path: offload-${{ matrix.target }}.zip
+
+      - name: Upload to the release
+        if: startsWith(github.ref, 'refs/tags/')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release view "${{ github.ref_name }}" >/dev/null 2>&1 || gh release create "${{ github.ref_name }}" --title "${{ github.ref_name }}" --notes "Prebuilt offload binaries."
+          gh release upload "${{ github.ref_name }}" "offload-${{ matrix.target }}.zip" --clobber
