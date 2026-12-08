@@ -4,7 +4,7 @@
 
 **Let your AI assistant think. Let your laptop do the routine work.**
 
-**Version 0.2.0** (2026-12-07) · [Download](https://github.com/mavis-studios/offload/releases/latest) · [What changed](CHANGELOG.md)
+**Version 0.2.1** (2026-12-08) · [Download](https://github.com/mavis-studios/offload/releases/latest) · [What changed](CHANGELOG.md) · [For IT reviewers](docs/for-it.md)
 
 Offload is a small set of add-ons (called *skills*) for [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). They move three kinds of everyday work off the paid AI model and onto free tools that run on your own computer:
 
@@ -18,7 +18,7 @@ Version 0.2.0 adds three more parts: a small program called `offload` that lists
 
 Everything installs into your own user folder. **No administrator rights are needed**, so it works on a locked-down work laptop.
 
-> **Status: alpha (v0.2.0).** Each part has been tested on its own, on small samples (see [docs/evidence.md](docs/evidence.md)). Full end-to-end runs on Windows and macOS have not been done yet. Reports are welcome.
+> **Status: alpha (v0.2.1).** Each part has been tested on its own, on small samples (see [docs/evidence.md](docs/evidence.md)). Full end-to-end runs on Windows and macOS have not been done yet. Reports are welcome.
 
 ---
 

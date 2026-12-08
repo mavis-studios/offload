@@ -11,6 +11,18 @@ All notable changes to Offload (KIT-001) are listed here. The format follows [Ke
 - Trying the compactor in a live Enterprise session
 - Viewer checks in Safari and Edge
 
+## [0.2.1] - 2026-12-08
+
+### Added
+- `docs/for-it.md`: answers for IT and security reviewers (checksums, build records, building from source, what the compactor stores, network use).
+- A `.sha256` checksum file beside each program zip on the release page.
+- A signed build record (GitHub artifact attestation) for each program zip. Check one with `gh attestation verify <zip> --repo mavis-studios/offload`.
+- `docs/releasing.md`: the release checklist.
+
+### Changed
+- The Rust compiler is pinned (`cli/rust-toolchain.toml`, 1.100.0), and builds use `--locked`, so a build from source uses the same versions as the release.
+- The README shows the version and a download link under the title.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added
@@ -50,7 +62,8 @@ All notable changes to Offload (KIT-001) are listed here. The format follows [Ke
 - Docs: how it works, evidence, and install without administrator rights.
 - Apache-2.0 license.
 
-[Unreleased]: https://github.com/mavis-studios/offload/compare/KIT-001-v0.2.0...HEAD
+[Unreleased]: https://github.com/mavis-studios/offload/compare/KIT-001-v0.2.1...HEAD
+[0.2.1]: https://github.com/mavis-studios/offload/compare/KIT-001-v0.2.0...KIT-001-v0.2.1
 [0.2.0]: https://github.com/mavis-studios/offload/releases/tag/KIT-001-v0.2.0
 [0.1.1]: https://github.com/mavis-studios/offload/releases/tag/KIT-001-v0.1.1
 [0.1.0]: https://github.com/mavis-studios/offload/releases/tag/KIT-001-v0.1.0

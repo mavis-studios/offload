@@ -1,0 +1,4 @@
+# Pins the compiler so a build from source matches the release build.
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"

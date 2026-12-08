@@ -50,7 +50,9 @@ The program lists, sorts, searches and checks (see the [README](../README.md#the
 3. Add that folder to your user PATH, so Claude Code and the compactor can find the program.
    - **Windows:** Settings → "Edit environment variables for your account" → Path → New → `%USERPROFILE%\offload`. Then open a new terminal.
    - **macOS:** open Terminal and run `echo 'export PATH="$HOME/offload:$PATH"' >> ~/.zshrc`, then open a new Terminal window.
-4. Check it: `offload version` prints `offload 0.2.0`.
+4. Check it: `offload version` prints `offload 0.2.1`.
+
+To check that the download is the real one (checksum and build record), or to build it yourself from source, see [for-it.md](for-it.md).
 
 The commands `sort`, `find` and `check` talk to Ollama at `http://127.0.0.1:11434` and the `laya` model. To use another address or model, set `OFFLOAD_MODEL_URL` or `OFFLOAD_MODEL` in your user environment.
 

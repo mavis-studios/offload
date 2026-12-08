@@ -1,6 +1,6 @@
 [package]
 name = "offload"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2024"
 rust-version = "1.96"
 description = "Moves routine work (sorting, searching, checking) off Claude onto a small local decision model."

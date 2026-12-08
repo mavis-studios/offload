@@ -2,7 +2,7 @@
   "schema": "kit-manifest/1",
   "kit": "KIT-001",
   "name": "offload",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "released": "2026-12-07",
   "status": "alpha",
   "summary": "Skills and a small program that move lookup, sorting, searching, checking and file conversion off the paid AI model and onto free local tools, with no administrator rights.",
