@@ -4,6 +4,9 @@ All notable changes to Offload (KIT-001) are listed here. The format follows [Ke
 
 ## [Unreleased]
 
+### Changed
+- Mavis Studios logo at the top of the README.
+
 ### Planned
 - Image and audio understanding with EmbeddingGemma 2
 - A sample knowledge base for `graph-ask`

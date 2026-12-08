@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/mavis-studios-mark.svg" width="96" alt="Mavis Studios logo"></p>
+
 # Offload
 
 **Let your AI assistant think. Let your laptop do the routine work.**
