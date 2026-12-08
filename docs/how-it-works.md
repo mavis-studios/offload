@@ -41,6 +41,10 @@ Laya was trained on general tasks. On a new kind of task its makers measured 65.
 
 In our tests, asking "Is there an open customer question?" as a yes/no question gave 0.15 (wrong). Asking the same thing as a pick-one with two fully worded options gave 0.85 (right). `laya-judge` always asks yes/no questions as a two-option pick.
 
+## The `offload` program
+
+The same split, in one program. `census` lists a folder and drops clutter without any model. `sort` walks each item down a category tree one level at a time, asks Laya at every level, and checks the final placement once more. At every level Laya also has a "none of these" option; if it wins, the item stays at the parent or goes to Unsorted. `find` halves a long text again and again and keeps the smallest passage that answers the question. `check` asks one yes/no question per item and reports pass, fail or unsure. Laya only chooses between options, so none of these commands can write text or invent a fact.
+
 ## Conversion: `ingest-dump`
 
 [Docling](https://github.com/docling-project/docling) reads PDFs (including scans), Word, PowerPoint, Excel, images, email files, audio and video, and writes Markdown and JSON. The assistant then searches the converted text instead of opening raw files.

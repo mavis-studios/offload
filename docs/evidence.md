@@ -24,6 +24,22 @@ Tests ran in December 2026 on a Linux server. Laya's answers come from Ollama's 
 
 The Windows and macOS end-to-end runs are still to come.
 
+## Our tests of the `offload` program (0.2.0)
+
+All with Laya in Ollama. These are small samples: they show the tools work, not how accurate they are on your data.
+
+| What | Setup | Result |
+|---|---|---|
+| `sort`, before the "none of these" option | 5 items against a product taxonomy of 12,378 categories | 3 wrong placements, 40 model calls |
+| `sort`, with the "none of these" option at each level (`--abstain` 1.5, the default) | Same 5 items, same taxonomy | 0 wrong placements, 16 model calls. 2 items left unsorted, one of them wrongly (a laptop backpack) |
+| `sort --html` with the real viewer page | Same 5 items | The data marker was replaced and the page holds 5 items |
+| `find` | One handbook, one question | The right handbook line, in 27 model calls |
+| `check` | 5 items, one rule | 3 pass, 1 fail, 1 unsure |
+| `census` | 11 files | Kept 6, dropped 5 (3 temporary, 1 empty, 1 duplicate) |
+| Viewer | Headless Chrome | 31 of 31 checks passed. Safari and Edge not tested |
+| Compactor hooks | Made-up conversations (fixtures) | Every order kept word for word; the summary instructions stayed under the 10,000-character limit. Not tested in a live Enterprise session |
+
+
 ## Makers' figures (not ours)
 
 | Tool | Figure | Source |
@@ -34,4 +50,7 @@ The Windows and macOS end-to-end runs are still to come.
 ## What these tests do not show
 
 - The lookup test used labels written by the same team that built the knowledge base. It shows the lookup is consistent with the knowledge base, not that the knowledge base is correct.
+- The 0.2.0 tests of `sort`, `find` and `check` each used a handful of items. One run of each is not a measurement of accuracy.
+- The compactor was tested on made-up conversations, not on a live Team or Enterprise session.
+- Safari and Edge were not used to test the viewer.
 - One message is a demonstration, not an accuracy measurement. The one-time check in `laya-judge` exists to measure accuracy on your own data.

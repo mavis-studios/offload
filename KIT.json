@@ -2,10 +2,10 @@
   "schema": "kit-manifest/1",
   "kit": "KIT-001",
   "name": "offload",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "released": "2026-12-07",
   "status": "alpha",
-  "summary": "Skills that move lookup, sorting and file conversion off the paid AI model and onto free local tools, with no administrator rights.",
+  "summary": "Skills and a small program that move lookup, sorting, searching, checking and file conversion off the paid AI model and onto free local tools, with no administrator rights.",
   "requires": {
     "claude-code": "skills support",
     "ollama": ">=0.40.4",
@@ -18,6 +18,12 @@
     "laya-judge": "Local decisions with Laya in Ollama behind a one-time accuracy check",
     "ingest-dump": "Folder of mixed files to Markdown and JSON with Docling"
   },
+  "layers": {
+    "skills": "Four Claude Code skills in skills/",
+    "cli": "The offload program: census, sort, find, check, compact pre, compact restore, kit-check, version. Prebuilt zips from the release workflow for x86_64-pc-windows-msvc, aarch64-apple-darwin, x86_64-apple-darwin and x86_64-unknown-linux-gnu",
+    "viewer": "viewer/columns.html, a single-file column viewer for sorted output or any table",
+    "plugin": "plugin/, the compactor in two routes: settings hooks (settings-hooks.json, settings-hooks.windows.json) and a Claude Code mod (offload-compact)"
+  },
   "models": {
     "laya": {
       "source": "https://ollama.com/library/laya",
@@ -26,10 +32,12 @@
     }
   },
   "planned": {
-    "0.2.0": [
+    "0.3.0": [
       "embeddinggemma-2 for images and audio",
       "sample knowledge base",
-      "Windows and macOS end-to-end runs"
+      "Windows and macOS end-to-end runs",
+      "compactor in a live Enterprise session",
+      "viewer checks in Safari and Edge"
     ]
   },
   "evidence": "docs/evidence.md",

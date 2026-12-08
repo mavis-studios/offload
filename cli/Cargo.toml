@@ -1,0 +1,24 @@
+[package]
+name = "offload"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.96"
+description = "Moves routine work (sorting, searching, checking) off Claude onto a small local decision model."
+license = "Apache-2.0"
+publish = false
+build = "build.rs"
+
+[dependencies]
+# Recursive Decision Models, pinned to one commit. Only the core and the filter helper are used.
+rdm = { git = "https://github.com/rawwerks/rdm", rev = "3af8ffc41e64463c612ca99b55e16cdfb69e4d2f", default-features = false, features = ["filter"] }
+one-system = { git = "https://github.com/rawwerks/rdm", rev = "3af8ffc41e64463c612ca99b55e16cdfb69e4d2f", default-features = false }
+clap = { version = "4", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = { version = "2", features = ["serde"] }
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+codegen-units = 1

@@ -1,0 +1,4 @@
+{
+  "description": "Offload compact: the session.compact hooks module",
+  "modules": ["./compact.js"]
+}

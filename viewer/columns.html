@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Offload · columns</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f6f7;--panel:#fff;--head:#eceff1;--text:#1c2227;--muted:#59646e;--line:#d3d9de;--accent:#1f5fc4;--soft:#e2ecfb;--bar:#6d9ad6;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{--bg:#121518;--panel:#1a1e22;--head:#23282d;--text:#e4e8eb;--muted:#9ba6af;--line:#343b42;--accent:#86b5ff;--soft:#1e3250;--bar:#4f86d6}}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font:13px/1.4 var(--sans)}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 9px}
+button:hover,select:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.scroll:focus-visible,.column:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input,select{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:3px 6px;min-height:26px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.top{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{margin:0;font-size:14px;font-weight:650}
+.mark svg{display:block;width:24px;height:24px}
+#summary{color:var(--muted)}.spacer{flex:1}
+#crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:6px 14px;min-height:34px}
+#crumbs button{border-color:transparent;background:none;color:var(--accent)}
+#crumbs button:hover{background:var(--soft)}
+#crumbs [aria-current=page]{color:var(--text);font-weight:650}
+#crumbs .sep{color:var(--muted)}
+#status{margin:0 14px;color:var(--muted);min-height:18px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+.cascade{flex:1;min-height:0;display:flex;gap:10px;overflow-x:auto;padding:4px 14px 14px}
+.column{flex:0 0 clamp(300px,30vw,440px);display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.column.wide{flex-basis:clamp(340px,34vw,540px)}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 10px;background:var(--head);border-bottom:1px solid var(--line)}
+.cap h2{margin:0;font-size:13px;font-weight:650;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cap .meta{color:var(--muted);font-weight:400;margin-left:6px}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;border-bottom:1px solid var(--line)}
+.tools label{display:flex;align-items:center;gap:4px;color:var(--muted)}
+.tools input[type=search]{flex:1;min-width:90px}
+.menu{display:flex;flex-wrap:wrap;gap:4px 12px;padding:6px 10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.menu label{display:flex;gap:4px;align-items:center}
+.scroll{flex:1;min-height:0;overflow:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:4px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;max-width:26ch;overflow:hidden;text-overflow:ellipsis}
+thead th{position:sticky;top:0;background:var(--head);font-weight:600;z-index:1;padding:0}
+thead th>button,thead th>span{display:block;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:5px 10px;font-weight:600}
+th[aria-sort] button{color:var(--accent)}
+td.num,th.num{text-align:right}
+tbody tr:hover{background:var(--soft)}
+tbody tr[aria-current=true]{background:var(--soft);box-shadow:inset 3px 0 var(--accent)}
+tbody th{font-weight:400;max-width:34ch}
+.cell-btn{border:0;background:none;padding:0;text-align:left;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;color:var(--text)}
+.cell-btn:hover{color:var(--accent);text-decoration:underline}
+.unsorted .cell-btn{font-style:italic;color:var(--muted)}
+.pcell{display:flex;align-items:center;gap:6px;min-width:90px}
+.pcell .num{min-width:3.4ch;text-align:right;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{flex:1;height:4px;min-width:36px;background:var(--line);border-radius:2px;overflow:hidden}
+.bar::after{content:"";display:block;height:100%;width:var(--fill,0%);background:var(--bar)}
+.more{padding:8px 10px;color:var(--muted)}
+.mono{font-family:var(--mono);font-size:12px}
+td.val{white-space:normal;word-break:break-word;max-width:none}
+h3{margin:0;padding:8px 10px 4px;font-size:12px;color:var(--muted);font-weight:600}
+.empty{padding:14px;color:var(--muted)}
+#drop{margin:14px;padding:48px 20px;border:2px dashed var(--line);border-radius:8px;text-align:center;background:var(--panel)}
+#drop.over{border-color:var(--accent);background:var(--soft)}
+#drop h2{margin:0 0 6px;font-size:15px}#drop p{margin:4px 0;color:var(--muted)}
+#drop .err{color:#b3261e}
+@media(prefers-color-scheme:dark){#drop .err{color:#ff8a80}}
+@media(max-width:700px){.column,.column.wide{flex-basis:88vw}.top{flex-wrap:wrap}}
+.column:only-child{flex:1 1 auto;max-width:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <span class="mark" role="img" aria-label="Mavis Studios">
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="rxHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#65D642" stop-opacity="0.45"></stop>
+      <stop offset="55%" stop-color="#65D642" stop-opacity="0.16"></stop>
+      <stop offset="100%" stop-color="#65D642" stop-opacity="0"></stop>
+    </radialGradient>
+    <filter id="rxBloom" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="1.6" flood-color="#65D642" flood-opacity="0.8"></feDropShadow>
+    </filter>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#rxHalo)">
+  </circle>
+  <g filter="url(#rxBloom)">
+    <circle cx="32" cy="32" r="9" fill="#FFD400" stroke="#C8005A" stroke-width="2"></circle>
+    <circle cx="32" cy="32" r="2.5" fill="#C8005A"></circle>
+    <g fill="#FFD400" stroke="#C8005A" stroke-width="2">
+      <circle cx="32" cy="10" r="4"></circle>
+      <circle cx="51" cy="43" r="4"></circle>
+      <circle cx="13" cy="43" r="4"></circle>
+    </g>
+    <g stroke="#C8005A" stroke-width="2" fill="none" stroke-linecap="butt">
+      <line x1="32" y1="23" x2="32" y2="14"></line>
+      <line x1="39.79" y1="36.51" x2="47.54" y2="41.00"></line>
+      <line x1="24.21" y1="36.51" x2="16.46" y2="41.00"></line>
+    </g>
+  </g>
+</svg>
+  </span>
+  <h1>Offload · columns</h1>
+  <span id="summary" role="status"></span>
+  <span class="spacer"></span>
+  <button type="button" id="load-btn">Load file…</button>
+  <input type="file" id="file" accept=".json,.jsonl,.ndjson,application/json" hidden>
+</header>
+<nav id="crumbs" aria-label="Path of splits"></nav>
+<p id="status" role="status"></p>
+<main>
+  <section id="drop" hidden aria-labelledby="drop-title">
+    <h2 id="drop-title">Drop a .json or .jsonl file here</h2>
+    <p>The file is read in this page only. Nothing is uploaded.</p>
+    <p><button type="button" id="pick">Choose a file…</button></p>
+    <p id="drop-error" class="err" role="alert" hidden></p>
+  </section>
+  <div id="cascade" class="cascade" role="group" aria-label="Columns, left to right"></div>
+</main>
+<script>
+'use strict';
+// Another program replaces the null below with JSON. Leave the marker as is.
+const DATA = /*OFFLOAD_DATA*/null;
+
+const $ = id => document.getElementById(id);
+const node = (tag, text = '', cls = '') => { const e = document.createElement(tag); e.textContent = text; if (cls) e.className = cls; return e; };
+const number = n => Number.isFinite(n) ? n.toLocaleString() : '—';
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+const blank = v => v === null || v === undefined || v === '';
+const UNSORTED = 'Unsorted', ABSTAIN = 'None of these fit', LIMIT = 500;
+const BYTE_STEPS = [1024, 10240, 102400, 1048576, 10485760];
+const BYTE_NAMES = ['< 1 KB', '1–10 KB', '10–100 KB', '100 KB–1 MB', '1–10 MB', '10 MB +'];
+const PROB_BANDS = [[0.9, '90–100%'], [0.7, '70–90%'], [0.5, '50–70%'], [0, 'Under 50%']];
+
+const state = { rows: [], fields: [], levels: [], treeOrder: [], cols: [], name: '', want: '' };
+
+// ---------- loading and normalizing ----------
+function parseText(text) {
+  try { return JSON.parse(text); } catch (first) {
+    const lines = text.split(/\r?\n/).filter(l => l.trim());
+    if (lines.length < 2) throw new Error('That file is not valid JSON or JSON Lines.');
+    try { return lines.map(l => JSON.parse(l)); } catch { throw new Error('That file is not valid JSON or JSON Lines.'); }
+  }
+}
+function readFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => { try { load(parseText(String(reader.result)), file.name); } catch (e) { showError(e.message); } };
+  reader.onerror = () => showError('Could not read ' + file.name + '.');
+  reader.readAsText(file);
+}
+function showError(message) {
+  const err = $('drop-error'); err.textContent = message; err.hidden = false; say(message);
+}
+function say(text) { $('status').textContent = text; }
+
+function toRow(it, i) {
+  if (!isObj(it)) it = { value: it };
+  const probs = isObj(it.probabilities) ? it.probabilities : null;
+  const paths = Array.isArray(it.paths) ? it.paths.filter(p => Array.isArray(p) && p.length) : [];
+  const named = probs ? Object.entries(probs).filter(([k, v]) => k !== 'none' && Number.isFinite(v)).sort((a, b) => b[1] - a[1]) : [];
+  const none = probs && Number.isFinite(probs.none) ? probs.none : 0;
+  const sorted = Array.isArray(it.paths) || probs;
+  const abstain = sorted && (!paths.length || (named.length > 0 && none > named[0][1]));
+  const row = {};
+  for (const k of ['id', 'label']) if (k in it) row[k] = it[k];
+  if (sorted && !('category' in it)) row.category = abstain ? '' : paths[0].join(' / ');
+  if (probs) {
+    row.top_choice = abstain ? ABSTAIN : (named[0] ? named[0][0] : paths[0][paths[0].length - 1]);
+    row.probability = abstain ? none : (named[0] ? named[0][1] : null);
+  }
+  Object.assign(row, it);
+  row.probabilities = it.probabilities;
+  if (!probs) delete row.probabilities;
+  row._i = i; row._raw = it; row._path = abstain ? [] : (paths[0] || []);
+  row._t = Object.keys(row).filter(k => k[0] !== '_' && k !== 'probabilities').map(k => typeof row[k] === 'object' ? JSON.stringify(row[k]) : row[k]).join(' ').toLowerCase();
+  return row;
+}
+function inferFields(rows) {
+  const keys = [], seen = new Set();
+  for (const r of rows) for (const k of Object.keys(r)) if (k[0] !== '_' && !seen.has(k)) { seen.add(k); keys.push(k); }
+  return keys.map(key => {
+    const vals = rows.map(r => r[key]).filter(v => !blank(v));
+    let type = 'text';
+    if (vals.some(v => typeof v === 'object')) type = 'object';
+    else if (vals.length && vals.every(v => typeof v === 'number')) {
+      if (/prob|confidence|score/i.test(key) && vals.every(v => v >= 0 && v <= 1)) type = 'prob';
+      else type = /bytes|size/i.test(key) ? 'bytes' : 'number';
+    } else if (vals.length && /date|time|modified|created|updated/i.test(key) && vals.every(v => !isNaN(Date.parse(v)))) type = 'date';
+    return { key, label: key, type };
+  });
+}
+function load(data, name) {
+  let items = Array.isArray(data) ? data : (isObj(data) ? (data.items || data.records || data.rows) : null);
+  if (!Array.isArray(items)) throw new Error('Expected an array of records, or an object with an "items" array.');
+  const tree = isObj(data) && isObj(data.tree) ? data.tree : null;
+  const rows = items.map(toRow);
+  if (tree && rows.some(r => r._path.length) && rows.every(r => !r._path.length || r._path[0] === tree.name)) rows.forEach(r => { r._path = r._path.slice(1); });
+  state.treeOrder = [];
+  (function walk(n, d) {
+    for (const child of n.children || []) { const m = state.treeOrder[d] || (state.treeOrder[d] = new Map()); if (!m.has(child.name)) m.set(child.name, m.size); walk(child, d + 1); }
+  })(tree || {}, 0);
+  const depth = Math.max(state.treeOrder.length, ...rows.map(r => r._path.length));
+  state.rows = rows; state.name = name;
+  state.fields = inferFields(rows);
+  state.levels = Array.from({ length: depth }, (_, k) => ({ key: '@level:' + (k + 1), label: 'Category path level ' + (k + 1), type: 'level', level: k + 1 }));
+  state.defaultShown = defaultFields(rows, state.fields);
+  state.cols = [newCol()];
+  $('drop').hidden = true; $('drop-error').hidden = true;
+  const unsorted = rows.filter(r => state.levels.length && !r._path.length).length;
+  $('summary').textContent = number(rows.length) + ' rows' + (name ? ' · ' + name : '') + (unsorted ? ' · ' + number(unsorted) + ' unsorted' : '');
+  render();
+}
+// Default table columns: skip object fields, an id next to a label, and values that repeat another field.
+// Sparse or long fields go last. Capped at 8.
+function defaultFields(rows, fields) {
+  const named = fields.some(f => f.key === 'label' || f.key === 'name'), seen = new Set(), picked = [];
+  for (const f of fields) {
+    if (f.type === 'object' || (f.key === 'id' && named)) continue;
+    const vals = rows.map(r => r[f.key]), sig = JSON.stringify(vals);
+    if (seen.has(sig)) continue; seen.add(sig);
+    const filled = vals.filter(v => !blank(v)), long = filled.some(v => String(v).length > 40);
+    picked.push({ key: f.key, rank: filled.length < rows.length / 2 || long ? 1 : 0 });
+  }
+  return picked.sort((a, b) => a.rank - b.rank).slice(0, 8).map(p => p.key);
+}
+const newCol = () => ({ kind: 'table', split: '', open: null, sort: { key: '', dir: 1 }, filter: '', shown: null, menu: false, limit: LIMIT });
+
+// ---------- sorting, filtering, grouping ----------
+const fieldOf = key => state.fields.find(f => f.key === key) || state.levels.find(f => f.key === key);
+function compareBy(f, dir) {
+  return (a, b) => {
+    const x = a[f.key], y = b[f.key];
+    if (blank(x) || blank(y)) return blank(x) && blank(y) ? 0 : blank(x) ? 1 : -1;
+    if (['number', 'bytes', 'prob'].includes(f.type)) return (x - y) * dir;
+    if (f.type === 'date') return (Date.parse(x) - Date.parse(y)) * dir;
+    return String(x).localeCompare(String(y), undefined, { numeric: true, sensitivity: 'base' }) * dir;
+  };
+}
+function prepare(rows, c) {
+  const q = c.filter.trim().toLowerCase();
+  let out = q ? rows.filter(r => r._t.includes(q)) : rows.slice();
+  const f = c.sort.key && fieldOf(c.sort.key);
+  if (f) out.sort(compareBy(f, c.sort.dir));
+  return out;
+}
+function bucketer(rows, f) {
+  if (f.type === 'level') return r => { const v = r._path[f.level - 1]; return blank(v) ? null : [String(v), state.treeOrder[f.level - 1]?.get(v) ?? null]; };
+  const get = r => r[f.key];
+  if (f.type === 'bytes') return r => { const v = get(r); if (blank(v)) return null; const k = BYTE_STEPS.findIndex(s => v < s); return [BYTE_NAMES[k < 0 ? 5 : k], k < 0 ? 5 : k]; };
+  if (f.type === 'prob') return r => { const v = get(r); if (blank(v)) return null; const k = PROB_BANDS.findIndex(b => v >= b[0]); return [PROB_BANDS[k][1], k]; };
+  if (f.type === 'date') return r => { const v = get(r); if (blank(v)) return null; const s = /^\d{4}-\d\d/.test(v) ? v.slice(0, 7) : new Date(v).toISOString().slice(0, 7); return [s, s]; };
+  if (f.type === 'number') {
+    const vals = rows.map(get).filter(v => !blank(v)), lo = Math.min(...vals), hi = Math.max(...vals);
+    if (new Set(vals).size > 12) { const w = (hi - lo) / 5 || 1; return r => { const v = get(r); if (blank(v)) return null; const k = Math.min(4, Math.floor((v - lo) / w)); return [number(+(lo + k * w).toPrecision(3)) + '–' + number(+(lo + (k + 1) * w).toPrecision(3)), k]; }; }
+    return r => { const v = get(r); return blank(v) ? null : [String(v), v]; };
+  }
+  return r => { const v = get(r); return blank(v) ? null : [String(v), null]; };
+}
+function group(rows, key) {
+  const f = fieldOf(key), pick = bucketer(rows, f), map = new Map();
+  for (const r of rows) {
+    const hit = pick(r), name = hit ? hit[0] : UNSORTED;
+    if (!map.has(name)) map.set(name, { name, order: hit ? hit[1] : null, rows: [], unsorted: !hit });
+    map.get(name).rows.push(r);
+  }
+  const out = [...map.values()];
+  out.sort((a, b) => {
+    if (a.unsorted !== b.unsorted) return a.unsorted ? 1 : -1;
+    if (a.order !== null && b.order !== null && a.order !== b.order) return typeof a.order === 'number' ? a.order - b.order : String(a.order).localeCompare(b.order);
+    return b.rows.length - a.rows.length || a.name.localeCompare(b.name, undefined, { numeric: true });
+  });
+  return out;
+}
+
+// ---------- formatting ----------
+function humanBytes(n) {
+  const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0;
+  while (n >= 1024 && i < u.length - 1) { n /= 1024; i++; }
+  return (i ? n.toFixed(n < 10 ? 1 : 0) : n) + ' ' + u[i];
+}
+const pct = p => p > 0 && p < 0.01 ? '<1%' : Math.round(p * 100) + '%';
+function text(f, v) {
+  if (blank(v)) return '';
+  if (f.type === 'bytes') return humanBytes(v);
+  if (f.type === 'prob') return pct(v);
+  if (f.type === 'date') return String(v).replace('T', ' ').slice(0, 16).replace(/ 00:00$/, '');
+  if (f.type === 'number') return number(v);
+  if (f.key === 'paths' && Array.isArray(v)) return v.map(p => Array.isArray(p) ? p.join(' / ') : p).join('; ');
+  if (f.key === 'probabilities' && isObj(v)) return Object.entries(v).sort((a, b) => b[1] - a[1]).map(([k, p]) => (k === 'none' ? ABSTAIN : k) + ' ' + pct(p)).join(', ');
+  return typeof v === 'object' ? JSON.stringify(v) : String(v);
+}
+function probCell(p) {
+  const wrap = node('span', '', 'pcell'), bar = node('span', '', 'bar');
+  bar.style.setProperty('--fill', Math.max(0, Math.min(100, p * 100)) + '%');
+  wrap.append(bar, node('span', pct(p), 'num')); return wrap;
+}
+
+// ---------- export ----------
+const csvCell = v => { const s = v == null ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+function toCsv(rows) {
+  const keys = state.fields.map(f => f.key);
+  return [keys.map(csvCell).join(','), ...rows.map(r => keys.map(k => csvCell(r[k])).join(','))].join('\r\n') + '\r\n';
+}
+async function copyCsv(rows) {
+  const csv = toCsv(rows);
+  try { await navigator.clipboard.writeText(csv); } catch {
+    const t = document.createElement('textarea'); t.value = csv; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.append(t); t.select(); const ok = document.execCommand('copy'); t.remove();
+    if (!ok) { say('Copy was blocked by the browser. Use the JSON download instead.'); return; }
+  }
+  say('Copied ' + number(rows.length) + ' rows as CSV.');
+}
+function downloadJson(rows) {
+  const blob = new Blob([JSON.stringify(rows.map(r => r._raw), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'offload-column.json';
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  say('Downloaded ' + number(rows.length) + ' rows as JSON.');
+}
+
+// ---------- state changes ----------
+function openAt(i, key, fk) {
+  state.cols.length = i + 1; state.cols[i].open = key;
+  const next = newCol(); if (!state.cols[i].split) next.kind = 'detail';
+  state.cols.push(next); state.want = fk; state.reveal = true; render();
+}
+function truncate(len, fk) {
+  state.cols.length = len; state.cols[len - 1].open = null; state.want = fk || ''; render();
+}
+function resolve() {
+  let rows = state.rows, title = 'All rows'; const out = [];
+  for (let i = 0; i < state.cols.length; i++) {
+    const c = state.cols[i];
+    if (c.kind === 'detail') { out.push({ c, rec: rows, title }); break; }
+    const base = prepare(rows, c), groups = c.split ? group(base, c.split) : null;
+    out.push({ c, rows, base, groups, title });
+    if (i + 1 >= state.cols.length) break;
+    const hit = groups ? groups.find(g => g.name === c.open) : base.find(r => r._i === c.open);
+    if (!hit) { state.cols.length = i + 1; c.open = null; break; }
+    rows = groups ? hit.rows : hit;
+    title = groups ? fieldOf(c.split).label + ': ' + hit.name : recordName(hit);
+  }
+  return out;
+}
+const recordName = r => String(r.label ?? r.name ?? r.id ?? r.path ?? 'Row ' + (r._i + 1));
+
+// ---------- rendering ----------
+function render() {
+  const cols = resolve(), cascade = $('cascade');
+  const scroll = [...cascade.querySelectorAll('.scroll')].map(s => s.scrollTop), left = cascade.scrollLeft, had = cascade.children.length;
+  const active = document.activeElement, fk = state.want || active?.dataset?.fk || '';
+  const sel = active && active.tagName === 'INPUT' && active.type === 'search' ? [active.selectionStart, active.selectionEnd] : null;
+  cascade.replaceChildren(...cols.map((info, i) => columnEl(info, i)));
+  cascade.querySelectorAll('.scroll').forEach((s, i) => { s.scrollTop = scroll[i] || 0; });
+  cascade.scrollLeft = left;
+  if (fk) {
+    let target = fk.startsWith('first:') ? cascade.children[+fk.slice(6)]?.querySelector('[data-row],.scroll') : cascade.querySelector('[data-fk="' + CSS.escape(fk) + '"]');
+    if (target) { target.focus({ preventScroll: true }); if (sel && target.type === 'search') target.setSelectionRange(sel[0], sel[1]); }
+  }
+  state.want = '';
+  if (state.reveal || cascade.children.length < had) { cascade.lastElementChild?.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }
+  state.reveal = false;
+  crumbs(cols);
+}
+function crumbs(cols) {
+  const nav = $('crumbs'), parts = cols.map((info, i) => ({ i, label: i ? info.title : 'All rows (' + number(state.rows.length) + ')' }));
+  nav.replaceChildren();
+  parts.forEach((p, k) => {
+    if (k) nav.append(node('span', '›', 'sep'));
+    const b = node('button', p.label); b.type = 'button';
+    if (k === parts.length - 1) b.setAttribute('aria-current', 'page');
+    b.onclick = () => truncate(p.i + 1, 'first:' + p.i);
+    nav.append(b);
+  });
+}
+function iconButton(label, onclick, title) {
+  const b = node('button', label); b.type = 'button'; if (title) b.title = title; b.onclick = onclick; return b;
+}
+function exportTools(rows, bar) {
+  bar.append(iconButton('Copy CSV', () => copyCsv(rows), 'Copy these rows to the clipboard as CSV'), iconButton('Download JSON', () => downloadJson(rows), 'Download these rows as a JSON file'));
+}
+function columnEl(info, i) {
+  const { c } = info, sec = node('section', '', 'column' + (c.kind === 'detail' || (!c.split && state.fields.length > 5) ? ' wide' : ''));
+  sec.dataset.i = i; sec.setAttribute('aria-label', 'Column ' + (i + 1) + ': ' + info.title);
+  const cap = node('div', '', 'cap'), h = node('h2', info.title); h.title = info.title;
+  if (c.kind === 'table') h.append(node('span', number(info.base.length) + (info.base.length === info.rows.length ? '' : ' of ' + number(info.rows.length)) + ' rows', 'meta'));
+  cap.append(h);
+  if (i) cap.append(iconButton('Close', () => truncate(i, i - 1 >= 0 ? 'first:' + (i - 1) : ''), 'Close this column and those to its right'));
+  sec.append(cap);
+  if (c.kind === 'detail') { exportTools([info.rec], cap); sec.append(detailTable(info.rec)); return sec; }
+
+  const tools = node('div', '', 'tools'), label = node('label', 'Split by'), sel = document.createElement('select');
+  sel.setAttribute('aria-label', 'Split column ' + (i + 1) + ' by'); sel.dataset.fk = 'c' + i + ':split';
+  sel.append(new Option('No split (show rows)', ''));
+  for (const f of [...state.fields.filter(f => f.type !== 'object'), ...state.levels]) sel.append(new Option(f.label, f.key));
+  sel.value = c.split;
+  sel.onchange = () => { state.cols.length = i + 1; c.split = sel.value; c.open = null; state.want = sel.dataset.fk; render(); };
+  label.append(sel);
+  const filter = document.createElement('input'); filter.type = 'search'; filter.placeholder = 'Filter rows'; filter.value = c.filter;
+  filter.setAttribute('aria-label', 'Filter rows in column ' + (i + 1)); filter.dataset.fk = 'c' + i + ':filter';
+  filter.oninput = () => { c.filter = filter.value; render(); };
+  tools.append(label, filter);
+  if (!c.split) {
+    const b = iconButton('Columns', () => { c.menu = !c.menu; state.want = 'c' + i + ':menu'; render(); }, 'Choose which fields appear as table columns');
+    b.setAttribute('aria-expanded', String(c.menu)); b.dataset.fk = 'c' + i + ':menu'; tools.append(b);
+  }
+  exportTools(info.base, tools); sec.append(tools);
+  if (c.menu && !c.split) sec.append(columnMenu(c, i));
+  const body = node('div', '', 'scroll'); body.tabIndex = -1;
+  if (!info.base.length) body.append(node('p', info.rows.length ? 'No rows match the filter.' : 'No rows.', 'empty'));
+  else body.append(c.split ? groupTable(info, i) : recordTable(info, i));
+  if (!c.split && info.base.length > c.limit) {
+    const more = node('div', '', 'more'); more.append('Showing ' + number(c.limit) + ' of ' + number(info.base.length) + ' rows. ');
+    more.append(iconButton('Show ' + number(LIMIT) + ' more', () => { c.limit += LIMIT; state.want = ''; render(); }));
+    body.append(more);
+  }
+  sec.append(body); return sec;
+}
+function columnMenu(c, i) {
+  const menu = node('fieldset', '', 'menu'), shown = c.shown || state.defaultShown;
+  menu.append(Object.assign(node('legend', 'Show fields', 'sr')));
+  for (const f of state.fields) {
+    const l = node('label'), cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = shown.includes(f.key); cb.dataset.fk = 'c' + i + ':show:' + f.key;
+    cb.onchange = () => { c.shown = state.fields.map(g => g.key).filter(k => (k === f.key ? cb.checked : shown.includes(k))); state.want = cb.dataset.fk; render(); };
+    l.append(cb, f.label); menu.append(l);
+  }
+  return menu;
+}
+function rowButton(label, fk, tabbable, onopen) {
+  const b = node('button', label, 'cell-btn'); b.type = 'button'; b.title = label;
+  b.dataset.row = '1'; b.dataset.fk = fk; b.tabIndex = tabbable ? 0 : -1;
+  b.onclick = onopen; return b;
+}
+function rowTr(btn, open) {
+  const tr = node('tr'); if (open) tr.setAttribute('aria-current', 'true');
+  tr.onclick = e => { if (!e.target.closest('button')) btn.click(); }; return tr;
+}
+function groupTable(info, i) {
+  const { c, base, groups } = info, probField = state.fields.find(f => f.type === 'prob');
+  const t = node('table'), head = t.createTHead().insertRow();
+  t.append(Object.assign(node('caption', 'Groups by ' + fieldOf(c.split).label, 'sr')));
+  const heads = ['Group', 'Rows', 'Share'].concat(probField ? ['Avg ' + probField.label] : []);
+  heads.forEach((h, k) => { const th = node('th'); th.scope = 'col'; th.append(node('span', h)); if (k === 1) th.className = 'num'; head.append(th); });
+  const body = t.createTBody(), total = base.length || 1;
+  groups.forEach((g, k) => {
+    const open = c.open === g.name, fk = 'c' + i + ':r:' + g.name;
+    const btn = rowButton(g.name, fk, open || (k === 0 && !groups.some(x => x.name === c.open)), () => openAt(i, g.name, fk));
+    if (g.unsorted) btn.title = UNSORTED + ': ' + ABSTAIN + ', or no value in this field';
+    const tr = rowTr(btn, open), name = node('td'); if (g.unsorted) tr.className = 'unsorted';
+    name.append(btn);
+    const n = node('td', number(g.rows.length), 'num'), share = node('td'); share.append(probCell(g.rows.length / total));
+    tr.append(name, n, share);
+    if (probField) {
+      const vals = g.rows.map(r => r[probField.key]).filter(v => Number.isFinite(v)), td = node('td');
+      if (vals.length) td.append(probCell(vals.reduce((a, b) => a + b, 0) / vals.length));
+      tr.append(td);
+    }
+    body.append(tr);
+  });
+  return t;
+}
+function recordTable(info, i) {
+  const { c, base } = info, keys = c.shown || state.defaultShown, shown = keys.map(fieldOf).filter(Boolean);
+  const t = node('table'), head = t.createTHead().insertRow();
+  t.append(node('caption', 'Rows in column ' + (i + 1), 'sr'));
+  for (const f of shown) {
+    const th = node('th'); th.scope = 'col'; if (['number', 'bytes'].includes(f.type)) th.className = 'num';
+    const active = c.sort.key === f.key;
+    if (active) th.setAttribute('aria-sort', c.sort.dir > 0 ? 'ascending' : 'descending');
+    const b = node('button', f.label + (active ? (c.sort.dir > 0 ? ' ▲' : ' ▼') : '')); b.type = 'button';
+    b.title = 'Sort by ' + f.label; b.dataset.fk = 'c' + i + ':sort:' + f.key;
+    b.onclick = () => { c.sort = active && c.sort.dir < 0 ? { key: '', dir: 1 } : { key: f.key, dir: active ? -1 : 1 }; state.want = b.dataset.fk; render(); };
+    th.append(b); head.append(th);
+  }
+  const body = t.createTBody();
+  base.slice(0, c.limit).forEach((r, k) => {
+    const open = c.open === r._i, fk = 'c' + i + ':r:' + r._i, tr = node('tr');
+    let btn = null;
+    shown.forEach((f, j) => {
+      const td = node('td'), v = r[f.key], s = text(f, v);
+      if (['number', 'bytes'].includes(f.type)) td.className = 'num';
+      if (j === 0) { btn = rowButton(s || '(blank)', fk, open || (k === 0 && !base.some(x => x._i === c.open)), () => openAt(i, r._i, fk)); td.append(btn); }
+      else if (f.type === 'prob' && Number.isFinite(v)) td.append(probCell(v));
+      else { td.textContent = s; td.title = s; }
+      tr.append(td);
+    });
+    if (open) tr.setAttribute('aria-current', 'true');
+    tr.onclick = e => { if (btn && !e.target.closest('button')) btn.click(); };
+    body.append(tr);
+  });
+  return t;
+}
+function detailTable(rec) {
+  const wrap = node('div', '', 'scroll'); wrap.tabIndex = 0; wrap.setAttribute('role', 'region'); wrap.setAttribute('aria-label', 'Record fields');
+  const t = node('table'), head = t.createTHead().insertRow();
+  t.append(node('caption', 'Fields of ' + recordName(rec), 'sr'));
+  for (const h of ['Field', 'Value']) { const th = node('th'); th.scope = 'col'; th.append(node('span', h)); head.append(th); }
+  const body = t.createTBody();
+  for (const f of state.fields) {
+    if (f.key === 'probabilities' || blank(rec[f.key])) continue;
+    const tr = node('tr'), th = node('th', f.label); th.scope = 'row';
+    const td = node('td'), v = rec[f.key]; td.className = 'val';
+    if (f.type === 'prob') td.append(probCell(v)); else td.textContent = text(f, v);
+    tr.append(th, td); body.append(tr);
+  }
+  wrap.append(t);
+  if (isObj(rec.probabilities)) {
+    wrap.append(node('h3', 'Probabilities'));
+    const pt = node('table'), pb = pt.createTBody();
+    pt.append(node('caption', 'Probabilities for ' + recordName(rec), 'sr'));
+    for (const [k, p] of Object.entries(rec.probabilities).sort((a, b) => b[1] - a[1])) {
+      if (!Number.isFinite(p)) continue;
+      const tr = node('tr'), th = node('th', k === 'none' ? ABSTAIN : k), td = node('td'); th.scope = 'row'; td.append(probCell(p)); tr.append(th, td); pb.append(tr);
+    }
+    wrap.append(pt);
+  }
+  return wrap;
+}
+
+// ---------- keyboard ----------
+$('cascade').addEventListener('focusin', e => {
+  const b = e.target.closest?.('[data-row]'); if (!b) return;
+  const col = b.closest('.column'); col.querySelectorAll('[data-row]').forEach(x => { x.tabIndex = x === b ? 0 : -1; });
+});
+$('cascade').addEventListener('keydown', e => {
+  const b = e.target.closest?.('[data-row]');
+  if (!b || e.altKey || e.ctrlKey || e.metaKey) return;
+  const col = b.closest('.column'), btns = [...col.querySelectorAll('[data-row]')], k = btns.indexOf(b), ci = +col.dataset.i, cascade = $('cascade');
+  let target = null;
+  if (e.key === 'ArrowDown') target = btns[k + 1] || b;
+  else if (e.key === 'ArrowUp') target = btns[k - 1] || b;
+  else if (e.key === 'Home') target = btns[0];
+  else if (e.key === 'End') target = btns[btns.length - 1];
+  else if (e.key === 'ArrowLeft') { const p = cascade.children[ci - 1]; target = p && (p.querySelector('tr[aria-current=true] [data-row]') || p.querySelector('[data-row]')); }
+  else if (e.key === 'ArrowRight') {
+    if (b.closest('tr').getAttribute('aria-current') !== 'true') b.click();
+    const n = cascade.children[ci + 1]; target = n && (n.querySelector('[data-row]') || n.querySelector('.scroll'));
+  } else if (e.key === 'Escape' && ci > 0) { truncate(ci, 'first:' + (ci - 1)); e.preventDefault(); return; }
+  else return;
+  e.preventDefault();
+  if (target) { target.focus(); target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+});
+
+// ---------- file loading ----------
+$('file').onchange = e => { if (e.target.files[0]) readFile(e.target.files[0]); e.target.value = ''; };
+$('load-btn').onclick = () => $('file').click();
+$('pick').onclick = () => $('file').click();
+for (const type of ['dragenter', 'dragover']) window.addEventListener(type, e => { e.preventDefault(); $('drop').classList.add('over'); });
+window.addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').classList.remove('over'); });
+window.addEventListener('drop', e => {
+  e.preventDefault(); $('drop').classList.remove('over');
+  const file = e.dataTransfer?.files?.[0]; if (file) readFile(file);
+});
+
+if (DATA !== null) { try { load(DATA, ''); } catch (e) { $('drop').hidden = false; showError(e.message); } }
+else $('drop').hidden = false;
+</script>
+</body>
+</html>

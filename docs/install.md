@@ -14,7 +14,7 @@ Then download the models (Ollama does this; there is nothing else to install):
 | Model | Command | Size | Used by |
 |---|---|---|---|
 | Laya | `ollama pull laya` | 844 MB | `laya-judge` |
-| EmbeddingGemma 2 (coming in 0.2.0) | `ollama pull embeddinggemma-2:440m` | about 700 MB | image and audio features |
+| EmbeddingGemma 2 (coming in a later version) | `ollama pull embeddinggemma-2:440m` | about 700 MB | image and audio features |
 
 ## 2. uv (required for `ingest-dump`)
 
@@ -31,6 +31,46 @@ Docling itself needs no install step. The first `ingest-dump` run downloads it.
 Download a build for your system linked from https://ffmpeg.org/download.html. On Windows, unzip it and add its `bin` folder to your user PATH. On macOS, move the `ffmpeg` program into `~/.local/bin`.
 
 On macOS, a program downloaded through a browser may be stopped the first time it runs. `kit-check` clears that mark for programs in your own folders, which needs no administrator rights.
+
+## 4. The `offload` program (optional)
+
+The program lists, sorts, searches and checks (see the [README](../README.md#the-program-one-example-each)). It is one file. Nothing is installed, and nothing needs an administrator.
+
+1. Open the latest release: https://github.com/mavis-studios/offload/releases/latest. Download the zip for your system:
+
+   | System | File |
+   |---|---|
+   | Windows | `offload-x86_64-pc-windows-msvc.zip` |
+   | Mac with an Apple chip (M1 or newer) | `offload-aarch64-apple-darwin.zip` |
+   | Mac with an Intel chip | `offload-x86_64-apple-darwin.zip` |
+   | Linux | `offload-x86_64-unknown-linux-gnu.zip` |
+
+   Not sure which Mac you have? Apple menu → About This Mac. "Chip: Apple M..." means Apple chip. "Processor: Intel..." means Intel.
+2. Unzip it into a new folder `offload` in your home folder: `%USERPROFILE%\offload` on Windows, `~/offload` on macOS. The zip holds one file: `offload.exe` on Windows, `offload` elsewhere.
+3. Add that folder to your user PATH, so Claude Code and the compactor can find the program.
+   - **Windows:** Settings → "Edit environment variables for your account" → Path → New → `%USERPROFILE%\offload`. Then open a new terminal.
+   - **macOS:** open Terminal and run `echo 'export PATH="$HOME/offload:$PATH"' >> ~/.zshrc`, then open a new Terminal window.
+4. Check it: `offload version` prints `offload 0.2.0`.
+
+The commands `sort`, `find` and `check` talk to Ollama at `http://127.0.0.1:11434` and the `laya` model. To use another address or model, set `OFFLOAD_MODEL_URL` or `OFFLOAD_MODEL` in your user environment.
+
+### macOS: the download mark
+
+A file downloaded through a browser carries a mark ("quarantine"), and macOS may refuse to start the program with a message that it cannot check it for malicious software or that the developer cannot be verified. The program is not signed with an Apple developer certificate, so this is expected. You can clear the mark on files in your own folders without administrator rights. In Terminal:
+
+```
+xattr -dr com.apple.quarantine ~/offload
+```
+
+Then run `offload version` again. Do this only for files you downloaded yourself from the release page, and not for anything outside your own folders. If a company policy still blocks the program, stop there; Offload does not try to get around it. We have not yet run the macOS build on a Mac ourselves.
+
+### Windows: the download warning
+
+Windows may show "Windows protected your PC" the first time. Choose "More info", then "Run anyway". Or, before unzipping, right-click the zip, open Properties and tick "Unblock". If your company blocks the program, stop there. We have not yet run the Windows build on a Windows computer ourselves.
+
+## 5. The compactor (optional)
+
+Needs the program above. Two routes, one for each kind of account; see [plugin/README.md](../plugin/README.md). `offload kit-check` tells you which one fits.
 
 ## Old Office files
 

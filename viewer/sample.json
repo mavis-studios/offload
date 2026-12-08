@@ -1,0 +1,633 @@
+{
+ "tree": {
+  "name": "All",
+  "count": 15,
+  "children": [
+   {
+    "name": "Finance",
+    "count": 5,
+    "children": [
+     {
+      "name": "Invoices",
+      "count": 3,
+      "children": []
+     },
+     {
+      "name": "Budgets",
+      "count": 2,
+      "children": []
+     }
+    ]
+   },
+   {
+    "name": "Projects",
+    "count": 6,
+    "children": [
+     {
+      "name": "Website",
+      "count": 3,
+      "children": []
+     },
+     {
+      "name": "Launch",
+      "count": 3,
+      "children": []
+     }
+    ]
+   },
+   {
+    "name": "Admin",
+    "count": 4,
+    "children": [
+     {
+      "name": "HR",
+      "count": 2,
+      "children": []
+     },
+     {
+      "name": "Legal",
+      "count": 2,
+      "children": []
+     }
+    ]
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "f001",
+   "label": "2026-03 acme invoice.pdf",
+   "path": "Work/Finance/Invoices/2026-03 acme invoice.pdf",
+   "name": "2026-03 acme invoice.pdf",
+   "ext": ".pdf",
+   "bytes": 84213,
+   "modified": "2026-03-04T10:12:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Finance",
+     "Invoices"
+    ]
+   ],
+   "probabilities": {
+    "Invoices": 0.86,
+    "Budgets": 0.07,
+    "none": 0.07
+   }
+  },
+  {
+   "id": "f002",
+   "label": "2026-04 acme invoice.pdf",
+   "path": "Work/Finance/Invoices/2026-04 acme invoice.pdf",
+   "name": "2026-04 acme invoice.pdf",
+   "ext": ".pdf",
+   "bytes": 85101,
+   "modified": "2026-04-02T09:40:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Finance",
+     "Invoices"
+    ]
+   ],
+   "probabilities": {
+    "Invoices": 0.91,
+    "Budgets": 0.05,
+    "none": 0.04
+   }
+  },
+  {
+   "id": "f003",
+   "label": "invoice_final_v2 (copy).pdf",
+   "path": "Work/Finance/Invoices/invoice_final_v2 (copy).pdf",
+   "name": "invoice_final_v2 (copy).pdf",
+   "ext": ".pdf",
+   "bytes": 120344,
+   "modified": "2026-04-19T16:05:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Finance",
+     "Invoices"
+    ]
+   ],
+   "probabilities": {
+    "Invoices": 0.74,
+    "Budgets": 0.12,
+    "none": 0.14
+   }
+  },
+  {
+   "id": "f004",
+   "label": "Budget 2027 draft.xlsx",
+   "path": "Work/Finance/Budget 2027 draft.xlsx",
+   "name": "Budget 2027 draft.xlsx",
+   "ext": ".xlsx",
+   "bytes": 412880,
+   "modified": "2026-10-11T14:22:00",
+   "kind": "spreadsheet",
+   "paths": [
+    [
+     "Finance",
+     "Budgets"
+    ]
+   ],
+   "probabilities": {
+    "Budgets": 0.88,
+    "Invoices": 0.04,
+    "none": 0.08
+   }
+  },
+  {
+   "id": "f005",
+   "label": "Budget 2027 FINAL.xlsx",
+   "path": "Work/Finance/Budget 2027 FINAL.xlsx",
+   "name": "Budget 2027 FINAL.xlsx",
+   "ext": ".xlsx",
+   "bytes": 415002,
+   "modified": "2026-10-30T08:15:00",
+   "kind": "spreadsheet",
+   "paths": [
+    [
+     "Finance",
+     "Budgets"
+    ]
+   ],
+   "probabilities": {
+    "Budgets": 0.9,
+    "Invoices": 0.03,
+    "none": 0.07
+   }
+  },
+  {
+   "id": "f006",
+   "label": "expenses q3.csv",
+   "path": "Work/Finance/expenses q3.csv",
+   "name": "expenses q3.csv",
+   "ext": ".csv",
+   "bytes": 23890,
+   "modified": "2026-10-02T17:31:00",
+   "kind": "spreadsheet"
+  },
+  {
+   "id": "f007",
+   "label": "tax-notes.txt",
+   "path": "Work/Finance/tax-notes.txt",
+   "name": "tax-notes.txt",
+   "ext": ".txt",
+   "bytes": 2210,
+   "modified": "2026-01-15T11:00:00",
+   "kind": "document"
+  },
+  {
+   "id": "f008",
+   "label": "index.html",
+   "path": "Work/Projects/Website/index.html",
+   "name": "index.html",
+   "ext": ".html",
+   "bytes": 18044,
+   "modified": "2026-09-08T13:10:00",
+   "kind": "code",
+   "paths": [
+    [
+     "Projects",
+     "Website"
+    ]
+   ],
+   "probabilities": {
+    "Website": 0.93,
+    "Launch": 0.04,
+    "none": 0.03
+   }
+  },
+  {
+   "id": "f009",
+   "label": "styles.css",
+   "path": "Work/Projects/Website/styles.css",
+   "name": "styles.css",
+   "ext": ".css",
+   "bytes": 9120,
+   "modified": "2026-09-08T13:12:00",
+   "kind": "code",
+   "paths": [
+    [
+     "Projects",
+     "Website"
+    ]
+   ],
+   "probabilities": {
+    "Website": 0.9,
+    "Launch": 0.05,
+    "none": 0.05
+   }
+  },
+  {
+   "id": "f010",
+   "label": "app.js",
+   "path": "Work/Projects/Website/app.js",
+   "name": "app.js",
+   "ext": ".js",
+   "bytes": 31877,
+   "modified": "2026-09-12T18:44:00",
+   "kind": "code",
+   "paths": [
+    [
+     "Projects",
+     "Website"
+    ]
+   ],
+   "probabilities": {
+    "Website": 0.82,
+    "Launch": 0.1,
+    "none": 0.08
+   }
+  },
+  {
+   "id": "f011",
+   "label": "hero.png",
+   "path": "Work/Projects/Website/hero.png",
+   "name": "hero.png",
+   "ext": ".png",
+   "bytes": 1884320,
+   "modified": "2026-08-21T10:02:00",
+   "kind": "image"
+  },
+  {
+   "id": "f012",
+   "label": "hero@2x.png",
+   "path": "Work/Projects/Website/hero@2x.png",
+   "name": "hero@2x.png",
+   "ext": ".png",
+   "bytes": 6120044,
+   "modified": "2026-08-21T10:03:00",
+   "kind": "image"
+  },
+  {
+   "id": "f013",
+   "label": "launch plan.docx",
+   "path": "Work/Projects/Launch/launch plan.docx",
+   "name": "launch plan.docx",
+   "ext": ".docx",
+   "bytes": 56321,
+   "modified": "2026-11-02T09:00:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Projects",
+     "Launch"
+    ]
+   ],
+   "probabilities": {
+    "Launch": 0.79,
+    "Website": 0.12,
+    "none": 0.09
+   }
+  },
+  {
+   "id": "f014",
+   "label": "press-kit.zip",
+   "path": "Work/Projects/Launch/press-kit.zip",
+   "name": "press-kit.zip",
+   "ext": ".zip",
+   "bytes": 48211902,
+   "modified": "2026-11-05T15:30:00",
+   "kind": "archive"
+  },
+  {
+   "id": "f015",
+   "label": "timeline.pptx",
+   "path": "Work/Projects/Launch/timeline.pptx",
+   "name": "timeline.pptx",
+   "ext": ".pptx",
+   "bytes": 3220187,
+   "modified": "2026-11-03T12:45:00",
+   "kind": "presentation",
+   "paths": [
+    [
+     "Projects",
+     "Launch"
+    ]
+   ],
+   "probabilities": {
+    "Launch": 0.62,
+    "Website": 0.15,
+    "none": 0.23
+   }
+  },
+  {
+   "id": "f016",
+   "label": "notes from call.txt",
+   "path": "Work/Projects/Launch/notes from call.txt",
+   "name": "notes from call.txt",
+   "ext": ".txt",
+   "bytes": 1904,
+   "modified": "2026-11-04T16:20:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Projects",
+     "Launch"
+    ]
+   ],
+   "probabilities": {
+    "Launch": 0.31,
+    "Website": 0.2,
+    "none": 0.49
+   }
+  },
+  {
+   "id": "f017",
+   "label": "offer-letter-template.docx",
+   "path": "Work/Admin/HR/offer-letter-template.docx",
+   "name": "offer-letter-template.docx",
+   "ext": ".docx",
+   "bytes": 38402,
+   "modified": "2026-02-11T10:10:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Admin",
+     "HR"
+    ]
+   ],
+   "probabilities": {
+    "HR": 0.87,
+    "Legal": 0.09,
+    "none": 0.04
+   }
+  },
+  {
+   "id": "f018",
+   "label": "handbook.pdf",
+   "path": "Work/Admin/HR/handbook.pdf",
+   "name": "handbook.pdf",
+   "ext": ".pdf",
+   "bytes": 2480331,
+   "modified": "2026-01-30T09:00:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Admin",
+     "HR"
+    ]
+   ],
+   "probabilities": {
+    "HR": 0.8,
+    "Legal": 0.15,
+    "none": 0.05
+   }
+  },
+  {
+   "id": "f019",
+   "label": "NDA - template.docx",
+   "path": "Work/Admin/Legal/NDA - template.docx",
+   "name": "NDA - template.docx",
+   "ext": ".docx",
+   "bytes": 30211,
+   "modified": "2026-05-14T14:00:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Admin",
+     "Legal"
+    ]
+   ],
+   "probabilities": {
+    "Legal": 0.92,
+    "HR": 0.05,
+    "none": 0.03
+   }
+  },
+  {
+   "id": "f020",
+   "label": "lease scan.pdf",
+   "path": "Work/Admin/Legal/lease scan.pdf",
+   "name": "lease scan.pdf",
+   "ext": ".pdf",
+   "bytes": 9211440,
+   "modified": "2026-06-01T12:00:00",
+   "kind": "document",
+   "paths": [
+    [
+     "Admin",
+     "Legal"
+    ]
+   ],
+   "probabilities": {
+    "Legal": 0.7,
+    "HR": 0.05,
+    "none": 0.25
+   }
+  },
+  {
+   "id": "f021",
+   "label": "style-guide.pdf",
+   "path": "Work/Reference/style-guide.pdf",
+   "name": "style-guide.pdf",
+   "ext": ".pdf",
+   "bytes": 1550022,
+   "modified": "2025-12-09T10:00:00",
+   "kind": "document"
+  },
+  {
+   "id": "f022",
+   "label": "logo.svg",
+   "path": "Work/Reference/logo.svg",
+   "name": "logo.svg",
+   "ext": ".svg",
+   "bytes": 4201,
+   "modified": "2025-12-09T10:05:00",
+   "kind": "image"
+  },
+  {
+   "id": "f023",
+   "label": "brand-colors.json",
+   "path": "Work/Reference/brand-colors.json",
+   "name": "brand-colors.json",
+   "ext": ".json",
+   "bytes": 890,
+   "modified": "2025-12-09T10:07:00",
+   "kind": "data"
+  },
+  {
+   "id": "f024",
+   "label": "Untitled.txt",
+   "path": "Work/Scratch/Untitled.txt",
+   "name": "Untitled.txt",
+   "ext": ".txt",
+   "bytes": 0,
+   "modified": "2026-07-07T07:07:00",
+   "kind": "document"
+  },
+  {
+   "id": "f025",
+   "label": "Untitled 2.txt",
+   "path": "Work/Scratch/Untitled 2.txt",
+   "name": "Untitled 2.txt",
+   "ext": ".txt",
+   "bytes": 12,
+   "modified": "2026-07-07T07:09:00",
+   "kind": "document"
+  },
+  {
+   "id": "f026",
+   "label": "test.py",
+   "path": "Work/Scratch/test.py",
+   "name": "test.py",
+   "ext": ".py",
+   "bytes": 1522,
+   "modified": "2026-07-20T21:18:00",
+   "kind": "code"
+  },
+  {
+   "id": "f027",
+   "label": "test2.py",
+   "path": "Work/Scratch/test2.py",
+   "name": "test2.py",
+   "ext": ".py",
+   "bytes": 1710,
+   "modified": "2026-07-20T21:40:00",
+   "kind": "code"
+  },
+  {
+   "id": "f028",
+   "label": "data dump.json",
+   "path": "Work/Scratch/data dump.json",
+   "name": "data dump.json",
+   "ext": ".json",
+   "bytes": 5821330,
+   "modified": "2026-08-02T19:25:00",
+   "kind": "data"
+  },
+  {
+   "id": "f029",
+   "label": "IMG_4471.jpg",
+   "path": "Work/Scratch/IMG_4471.jpg",
+   "name": "IMG_4471.jpg",
+   "ext": ".jpg",
+   "bytes": 3102299,
+   "modified": "2026-08-15T08:31:00",
+   "kind": "image"
+  },
+  {
+   "id": "f030",
+   "label": "IMG_4472.jpg",
+   "path": "Work/Scratch/IMG_4472.jpg",
+   "name": "IMG_4472.jpg",
+   "ext": ".jpg",
+   "bytes": 2987102,
+   "modified": "2026-08-15T08:31:00",
+   "kind": "image"
+  },
+  {
+   "id": "f031",
+   "label": "IMG_4473.HEIC",
+   "path": "Work/Scratch/IMG_4473.HEIC",
+   "name": "IMG_4473.HEIC",
+   "ext": ".heic",
+   "bytes": 1850230,
+   "modified": "2026-08-15T08:32:00",
+   "kind": "image"
+  },
+  {
+   "id": "f032",
+   "label": "voice memo 14.m4a",
+   "path": "Work/Scratch/voice memo 14.m4a",
+   "name": "voice memo 14.m4a",
+   "ext": ".m4a",
+   "bytes": 9420188,
+   "modified": "2026-09-14T17:02:00",
+   "kind": "audio"
+  },
+  {
+   "id": "f033",
+   "label": "demo-recording.mov",
+   "path": "Work/Scratch/demo-recording.mov",
+   "name": "demo-recording.mov",
+   "ext": ".mov",
+   "bytes": 244120330,
+   "modified": "2026-09-30T11:15:00",
+   "kind": "video"
+  },
+  {
+   "id": "f034",
+   "label": "old-site-backup.zip",
+   "path": "Work/Archive/old-site-backup.zip",
+   "name": "old-site-backup.zip",
+   "ext": ".zip",
+   "bytes": 182340441,
+   "modified": "2025-11-01T00:00:00",
+   "kind": "archive"
+  },
+  {
+   "id": "f035",
+   "label": "2024 receipts.zip",
+   "path": "Work/Archive/2024 receipts.zip",
+   "name": "2024 receipts.zip",
+   "ext": ".zip",
+   "bytes": 64020113,
+   "modified": "2025-01-12T10:00:00",
+   "kind": "archive"
+  },
+  {
+   "id": "f036",
+   "label": "contacts.csv",
+   "path": "Work/Archive/contacts.csv",
+   "name": "contacts.csv",
+   "ext": ".csv",
+   "bytes": 48120,
+   "modified": "2025-03-03T09:30:00",
+   "kind": "spreadsheet"
+  },
+  {
+   "id": "f037",
+   "label": "readme.md",
+   "path": "Work/Archive/readme.md",
+   "name": "readme.md",
+   "ext": ".md",
+   "bytes": 640,
+   "modified": "2025-03-03T09:31:00",
+   "kind": "document"
+  },
+  {
+   "id": "f038",
+   "label": "cleanup.sh",
+   "path": "Work/Archive/scripts/cleanup.sh",
+   "name": "cleanup.sh",
+   "ext": ".sh",
+   "bytes": 411,
+   "modified": "2025-06-18T20:00:00",
+   "kind": "code"
+  },
+  {
+   "id": "f039",
+   "label": "deploy.sh",
+   "path": "Work/Archive/scripts/deploy.sh",
+   "name": "deploy.sh",
+   "ext": ".sh",
+   "bytes": 1288,
+   "modified": "2025-06-18T20:05:00",
+   "kind": "code"
+  },
+  {
+   "id": "f040",
+   "label": "thumbs.db",
+   "path": "Work/thumbs.db",
+   "name": "thumbs.db",
+   "ext": ".db",
+   "bytes": 15360,
+   "modified": "2026-08-15T08:40:00",
+   "kind": "system"
+  },
+  {
+   "id": "f041",
+   "label": ".DS_Store",
+   "path": "Work/.DS_Store",
+   "name": ".DS_Store",
+   "ext": ".ds_store",
+   "bytes": 6148,
+   "modified": "2026-11-20T09:00:00",
+   "kind": "system"
+  }
+ ]
+}
