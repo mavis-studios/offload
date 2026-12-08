@@ -4,6 +4,8 @@
 
 **Let your AI assistant think. Let your laptop do the routine work.**
 
+**Version 0.2.0** (2026-12-07) · [Download](https://github.com/mavis-studios/offload/releases/latest) · [What changed](CHANGELOG.md)
+
 Offload is a small set of add-ons (called *skills*) for [Claude Code](https://docs.claude.com/en/docs/claude-code/overview). They move three kinds of everyday work off the paid AI model and onto free tools that run on your own computer:
 
 - **Looking things up** in a knowledge base you already trust
