@@ -1,0 +1,31 @@
+# Evidence
+
+Every number in the README comes from a test listed here. Where a number comes from a tool's makers rather than from us, it says so.
+
+## Our tests
+
+| What | Setup | Result |
+|---|---|---|
+| Lookup vs. a small model on stored facts | Knowledge base of 33 object types, 15 link types, 39 actions; questions frozen before scoring | Lookup: 226 of 229 correct. Small model (Laya, quantized, 449 MB): 33 of 68 held-out questions (48.5%) |
+| Small model with the right definition supplied | 161 new questions in four families | No family reached the +19 point improvement bar; largest gain +15 points |
+| Laya routing a technical message | One cooling-system alarm message, 4 questions, Ollama 0.40.21, 8 CPU cores under other load | System: correct, 0.69. Equipment failed: correct, 0.91. Open customer question as yes/no: wrong, 0.15. Same as two-option pick: correct, 0.85 |
+| Laya speed | Same setup | 4 questions in 3.4 s on CPU, no GPU |
+| Docling, PowerPoint | 1 deck | 0.21 s |
+| Docling, PDF | 5-page conference paper | 17.5 s; headings and abstract intact |
+| Docling, speech | Synthetic voice clip, two sentences | 7.9 s; "coolant distribution unit" heard as "Cool and Distribution Unit" |
+| Docling, diagram image | 1 diagram with almost no text | 31.8 s; nearly empty output, as expected |
+| Docling memory | PDF layout step | More than 1.8 GB resident |
+
+Tests ran in December 2026 on a Linux server. The Windows end-to-end run is still to come.
+
+## Makers' figures (not ours)
+
+| Tool | Figure | Source |
+|---|---|---|
+| Laya | 83.8% accuracy on its own task families; 65.1% on unseen families; calibration error 0.060 | [Laya model page](https://ollama.com/library/laya) |
+| Laya | No administrator rights needed for Ollama on Windows | [Ollama Windows docs](https://docs.ollama.com/windows) |
+
+## What these tests do not show
+
+- The lookup test used labels written by the same team that built the knowledge base. It shows the lookup is consistent with the knowledge base, not that the knowledge base is correct.
+- One message is a demonstration, not an accuracy measurement. The one-time check in `laya-judge` exists to measure accuracy on your own data.

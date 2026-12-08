@@ -1,0 +1,28 @@
+{
+  "schema": "kit-manifest/1",
+  "kit": "KIT-001",
+  "name": "offload",
+  "version": "0.1.0",
+  "released": "2026-12-07",
+  "status": "alpha",
+  "summary": "Skills that move lookup, sorting and file conversion off the paid AI model and onto free local tools, with no administrator rights.",
+  "requires": {
+    "claude-code": "skills support",
+    "ollama": ">=0.40.4",
+    "uv": "for ingest-dump",
+    "ffmpeg": "optional, audio and video"
+  },
+  "skills": {
+    "kit-check": "First-run check; records which parts work",
+    "graph-ask": "Lookup answers from graph/nodes.jsonl and graph/edges.jsonl",
+    "laya-judge": "Local decisions with Laya in Ollama behind a one-time accuracy check",
+    "ingest-dump": "Folder of mixed files to Markdown and JSON with Docling"
+  },
+  "models": {
+    "laya": {"source": "https://ollama.com/library/laya", "license": "Apache-2.0", "size_mb": 844}
+  },
+  "planned": {
+    "0.2.0": ["embeddinggemma-2 for images and audio", "sample knowledge base", "Windows end-to-end run"]
+  },
+  "evidence": "docs/evidence.md"
+}
